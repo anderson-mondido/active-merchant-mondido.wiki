@@ -3,11 +3,10 @@
 ### Topics
 * 1. Introduction
 * 2. Code Example: purchase
-* 3. Features
-  * 3.1 Methods
-  * 3.2 Security
-* 4. FAQ
-  * 4.1 How ActiveMerchant differs from Mondido SDK
+* 3. Features/Public Methods
+* 4 Security
+* 5. FAQ
+  * 5.1 How ActiveMerchant differs from Mondido SDK
 
 ### 1. Introduction
 [ActiveMerchant](https://github.com/Shopify/active_merchant) is library extracted from Shopify that let developers easily switch from one payment gateway to another. That said, we've added Mondido to ActiveMerchant, and as many gateways there, we have our peculiarities that are documented here.
@@ -64,22 +63,55 @@ if credit_card.validate.empty?
 end
 ```
 
-### 3. Features
+### 3. Features/Public Methods
 Through Mondido ActiveMerchant you'll be able to do:
-- Purchase
-- Authorization
-- Capture
-- Void
-- Refund
-- Recurring Payments [will be deprecated on ActiveMerchant]
-- Store Card
-- Unstore Card
+- 3.1 Purchase
+- 3.2 Authorization
+- 3.3 Capture
+- 3.4 Void
+- 3.5 Refund
+- 3.6 Recurring Payments [will be deprecated on ActiveMerchant]
+- 3.7 Store Card
+- 3.8 Unstore Card
 
-### 3.1 Methods
+** 3.1 Purchase **
+Description: This is combined Authorize and Capture in one transaction.
+
+purchase(amount, payment, options)
+    - amount: Integer with cents (e.g., 1000 means 10.00)
+    - payment: String with Card Token or CreditCard object
+    - options: Hash
+
+Options available: 
+For description of each, access our [API Docs](http://doc.mondido.com/api#transaction-create)
+```
+    :order_id           String * required (It's the payment_ref in Mondido API)
+    :currency           String (default 'usd')
+    :extend             String
+    :metadata           Hash
+    :plan_id            Integer
+    :webhook            Hash
+    :customer_ref       String
+    :process            Boolean
+```
+
+** 3.2 Authorization **
+Description: Validate the credit card and reserve the money for later collection
+
+authorize(money, payment, options)
+The options are the same as above.
+
+** 3.3 Capture **
+** 3.4 Void **
+** 3.5 Refund **
+** 3.6 Recurring Payments **
+** 3.7 Store Card **
+** 3.8 Unstore Card **
+
+### 4 Security
 Test
 
-### 3.2 Security
-Test
+### 5. FAQ
 
-### 4. FAQ
+** 5.1 How ActiveMerchant differs from Mondido SDK **
 Test
