@@ -247,6 +247,10 @@ class Pinner
 
       true
     end
+
+   request = Net::HTTP::Get.new('/')
+   http.request(request)
+
   end
 end
 
