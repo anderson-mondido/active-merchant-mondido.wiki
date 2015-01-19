@@ -193,8 +193,8 @@ In a nutshell certificate and public key pinning let you "pin" the certificate o
     # Pinning a Certificate Hash
     gateway = ActiveMerchant::Billing::MondidoGateway.new(
         (...)
-        certificate_hash_for_pinning: "SHA-256 of Mondido's SSL Certificate in \" +
-                                                                       "DER format"
+        certificate_hash_for_pinning: "SHA-256 of Mondido's SSL Certificate" + \
+                                                                 " in DER format"
     )
 
     # Pinning a Certificate
@@ -206,8 +206,8 @@ In a nutshell certificate and public key pinning let you "pin" the certificate o
     # Pinning a Public Key
     gateway = ActiveMerchant::Billing::MondidoGateway.new(
         (...)
-        :public_key_for_pinning => "Mondido' SSL Certificate's Public Key in \"
-                                                                 + "PEM format"
+        :public_key_for_pinning => "Mondido's SSL Certificate's Public Key" + \
+                                                                " in PEM format"
     )
 ```
 
