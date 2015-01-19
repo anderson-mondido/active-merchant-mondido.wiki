@@ -227,24 +227,22 @@ In a nutshell certificate and public key pinning let you "pin" the certificate o
 
 Don't know how to get Mondido Certificate Hash, Certificate or Public Key? Use this ruby script
 ```ruby
-    require 'net/http'
-    require 'openssl'
+require 'net/http'
+require 'openssl'
 
-    http = Net::HTTP.new('api.mondido.com', '443')
-    http.use_ssl = true
-    http.verify_mode = OpenSSL::SSL::VERIFY_PEER
-    http.verify_callback = lambda do | preverify_ok, cert_store |
-      return false unless preverify_ok
-      end_cert = cert_store.chain[0]
-      return true unless end_cert.to_der == cert_store.current_cert.to_der
+http = Net::HTTP.new('api.mondido.com', '443')
+http.use_ssl = true
+http.verify_mode = OpenSSL::SSL::VERIFY_PEER
+http.verify_callback = lambda do | preverify_ok, cert_store |
+  return false unless preverify_ok
+  end_cert = cert_store.chain[0]
+  return true unless end_cert.to_der == cert_store.current_cert.to_der
 
-      # Get Certificate Hash, Certificate and Public Key
-      File.write('certificate_hash_for_pinning.txt', OpenSSL::Digest::SHA256.hexdigest(end_cert.to_der))
-      File.write('certificate_for_pinning.txt', end_cert.to_pem)
-      File.write('public_key_for_pinning.txt', end_cert.public_key.to_pem)
-
-      true
-    end
+  # Get Certificate Hash, Certificate and Public Key
+  File.write('certificate_hash_for_pinning.txt', OpenSSL::Digest::SHA256.hexdigest(end_cert.to_der))
+  File.write('certificate_for_pinning.txt', end_cert.to_pem)
+  File.write('public_key_for_pinning.txt', end_cert.public_key.to_pem)
+true
 ```
 
 **4.2 RSA Encryption**  
