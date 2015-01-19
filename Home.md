@@ -189,23 +189,25 @@ The MondidoGateway provides two security features:
 **4.1 Certificate and Public Key Pinning**  
 In a nutshell certificate and public key pinning let you "pin" the certificate or public key of who you want to talk to. It solves the key distribution problem and let the ActiveMerchant client talk to Mondido API Server without relying on Certificate Authorities (CAs) that may be spoofed along the way. To learn more, access the [OWASP PAGE](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning).
 
-```
-    Pinning a Certificate Hash
+```ruby
+    # Pinning a Certificate Hash
     gateway = ActiveMerchant::Billing::MondidoGateway.new(
         (...)
-        :certificate_hash_for_pinning => "SHA-256 of Mondido Certificate in DER format"
+        certificate_hash_for_pinning: "SHA-256 of Mondido's SSL Certificate in \" +
+                                                                       "DER format"
     )
 
-    Pinning a Certificate
+    # Pinning a Certificate
     gateway = ActiveMerchant::Billing::MondidoGateway.new(
         (...)
         :certificate_for_pinning => "Mondido Certificate in PEM format"
     )
 
-    Pinning a Public Key
+    # Pinning a Public Key
     gateway = ActiveMerchant::Billing::MondidoGateway.new(
         (...)
-        :public_key_for_pinning => "Mondido Certificate's Public Key in PEM format"
+        :public_key_for_pinning => "Mondido' SSL Certificate's Public Key in \"
+                                                                 + "PEM format"
     )
 ```
 
