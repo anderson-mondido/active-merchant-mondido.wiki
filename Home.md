@@ -78,10 +78,10 @@ Through Mondido ActiveMerchant you'll be able to do:
 Description: This is combined Authorize and Capture in one transaction.
 
 ```
-purchase(amount, payment, options)
-    - amount: Integer with cents (e.g., 1000 means 10.00)
-    - payment: String with Card Token or CreditCard object
-    - options: Hash
+purchase(money, payment, options)
+    - money:            Integer with cents (e.g., 1000 means 10.00)
+    - payment:          String with Card Token or CreditCard object
+    - options:          Hash
 ```
 Options available:  
 For description of each, access our [API Docs](http://doc.mondido.com/api#transaction-create)
@@ -94,7 +94,8 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
     :webhook            Hash
     :customer_ref       String
     :process            Boolean
-    :encrypted          String A comma separated string for the params that you send encrypted.
+    :encrypted          String A comma separated string for the params
+                               that you send encrypted. Default: encrypt everything.
 ```
 
 **3.2 Authorization**  
@@ -108,7 +109,7 @@ Description: References a previous “Authorize” and requests that the money b
 
 ```
 capture(money, authorization, options={})
-    - amount:           Integer with cents (e.g., 1000 means 10.00)
+    - money:            Integer with cents (e.g., 1000 means 10.00)
     - authorization:    Integer containing the ID of the authorized transaction
     - options:          Hash
 ```
@@ -137,7 +138,7 @@ Description: Refund money to a card.
 
 ```
 refund(money, authorization, options={})
-    - amount:           Integer with cents (e.g., 1000 means 10.00)
+    - money:            Integer with cents (e.g., 1000 means 10.00)
     - authorization:    Integer containing the ID of the authorized transaction
     - options:          Hash
 ```
@@ -148,7 +149,7 @@ Options available:
 ```
 
 
-**3.6 Recurring Payments** 
+**3.6 Recurring Payments**  
 Not implemented yet  
  
 **3.7 Store Card**  
@@ -161,7 +162,8 @@ store(payment, options={})
 ```
 Options available:  
 ```
-    :encrypted          String A comma separated string for the params that you send encrypted.
+    :encrypted          String A comma separated string for the params
+                               that you send encrypted. Default: encrypt everything.
     :extend             String
     :customer_ref       String
     :customer_id        Integer
@@ -174,7 +176,7 @@ Description: Unstore a Credit Card.
 
 ```
 unstore(id)
-    - id:               Integer Stored Card Id
+    - id:               Integer (Stored Card Id)
 ```
 
 ### 4 Security  
