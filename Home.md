@@ -4,7 +4,7 @@
 * 1. Introduction
 * 2. Code Example: purchase
 * 3. Features/Public Methods
-* 4 Security
+* 4. Security
 * 5. FAQ
   * 5.1 How ActiveMerchant differs from Mondido SDK
 
