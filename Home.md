@@ -101,8 +101,10 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
 **3.2 Authorization**  
 Description: Validate the credit card and reserve the money for later collection
 
-authorize(money, payment, options)  
-The options are the same as above.  
+```
+authorize(money, payment, options)
+    The options are the same as purchase().  
+```
 
 **3.3 Capture**  
 Description: References a previous “Authorize” and requests that the money be drawn down. It’s good practice (required) in many juristictions not to take a payment from a customer until the goods are shipped.
@@ -180,7 +182,35 @@ unstore(id)
 ```
 
 ### 4 Security  
-Test  
+The MondidoGateway provides two security features:
+- Certificate and Public Key Pinning
+- RSA Encryption
+
+**4.1 Certificate and Public Key Pinning**  
+In a nutshell certificate and public key pinning let you "pin" the certificate or public key of who you want to talk to. It solves the key distribution problem and let the ActiveMerchant client talk to Mondido API Server without relying on Certificate Authorities (CAs) that may be spoofed along the way. To learn more, access the [OWASP PAGE](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning).
+
+```
+    Pinning a Certificate Hash
+    gateway = ActiveMerchant::Billing::MondidoGateway.new(
+        (...)
+        :certificate_hash_for_pinning => "SHA-256 of Mondido Certificate in DER format"
+    )
+
+    Pinning a Certificate
+    gateway = ActiveMerchant::Billing::MondidoGateway.new(
+        (...)
+        :certificate_for_pinning => "Mondido Certificate in PEM format"
+    )
+
+    Pinning a Public Key
+    gateway = ActiveMerchant::Billing::MondidoGateway.new(
+        (...)
+        :public_key_for_pinning => "Mondido Certificate's Public Key in PEM format"
+    )
+```
+
+**4.2 RSA Encryption**  
+
   
 ### 5. FAQ  
 **5.1 How ActiveMerchant differs from Mondido SDK**  
