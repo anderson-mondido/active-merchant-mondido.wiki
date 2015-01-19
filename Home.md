@@ -225,7 +225,8 @@ In a nutshell certificate and public key pinning let you "pin" the certificate o
     )
 ```
 
-Don't know how to get Mondido Certificate Hash, Certificate or Public Key? Use this ruby script
+Don't know how to get Mondido Certificate Hash, Certificate or Public Key?  
+Use this ruby script:
 ```ruby
 require 'net/http'
 require 'openssl'
@@ -241,7 +242,8 @@ class Pinner
       return true unless end_cert.to_der == cert_store.current_cert.to_der
 
       # Get Certificate Hash, Certificate and Public Key
-      File.write('certificate_hash_for_pinning.txt', OpenSSL::Digest::SHA256.hexdigest(end_cert.to_der))
+      digest = OpenSSL::Digest::SHA256.hexdigest(end_cert.to_der)
+      File.write('certificate_hash_for_pinning.txt', digest)
       File.write('certificate_for_pinning.txt', end_cert.to_pem)
       File.write('public_key_for_pinning.txt', end_cert.public_key.to_pem)
 
