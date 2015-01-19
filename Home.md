@@ -25,9 +25,9 @@ gateway = ActiveMerchant::Billing::MondidoGateway.new(
     :public_key => File.read('my-public-key.pem') # optional, but we recommend.
     # We also provided support for Certificate and Public Key Pinning:
     # See "Security" in this wiki for more details.
-    #  :certificate_hash_pinning
-    #  :certificate_pinning
-    #  :public_key_pinning
+    #  :certificate_hash_for_pinning
+    #  :certificate_for_pinning
+    #  :public_key_for_pinning
 )
 
 # ActiveMerchant accepts all amounts as Integer values in cents
