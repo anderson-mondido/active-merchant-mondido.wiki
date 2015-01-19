@@ -201,7 +201,7 @@ The MondidoGateway provides two security features:
 - RSA Encryption
 
 **4.1 Certificate and Public Key Pinning**  
-In a nutshell certificate and public key pinning let you "pin" the certificate or public key of who you want to talk to. It solves the key distribution problem and let the ActiveMerchant client talk to Mondido API Server without relying on Certificate Authorities (CAs) that may be spoofed along the way. Don't implement before reading the [OWASP page](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning). There are trade-offs that you need to be aware of.
+In a nutshell certificate and public key pinning let you "pin" the certificate or public key of who you want to talk to. It solves the key distribution problem and let the ActiveMerchant client talk to Mondido API Server without relying on Certificate Authorities (CAs) that may be spoofed along the way. *Don't implement before reading the [OWASP page](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning). There are trade-offs that you need to be aware of.*
 
 ```ruby
     # Pinning a Certificate Hash
