@@ -76,6 +76,7 @@ Through Mondido ActiveMerchant you'll be able to do:
 - 3.6 Recurring Payments [will be deprecated on ActiveMerchant]
 - 3.7 Store Card
 - 3.8 Unstore Card
+- 3.9 Verify
 
 **3.1 Purchase**  
 Description: This is combined Authorize and Capture in one transaction.
@@ -183,6 +184,16 @@ Description: Unstore a Credit Card.
 unstore(id)
     - id:               Integer (Stored Card Id)
 ```
+
+**3.9 Verify**  
+Description: Test a payment authorizing a value of 1.00, then void the transaction and refund the value.
+
+```
+verify(payment, options={})
+    - payment:          CreditCard Object
+    - options:          Hash
+```
+Options are the same as authorize() and void().
 
 ### 4 Security  
 The MondidoGateway provides two security features:
