@@ -63,7 +63,7 @@ if credit_card.validate.empty?
 end
 ```
 
-### 3. Features/Public Methods
+### 3. Features/Public Methods  
 Through Mondido ActiveMerchant you'll be able to do:
 - 3.1 Purchase
 - 3.2 Authorization
@@ -74,15 +74,16 @@ Through Mondido ActiveMerchant you'll be able to do:
 - 3.7 Store Card
 - 3.8 Unstore Card
 
-** 3.1 Purchase **
+**3.1 Purchase**  
 Description: This is combined Authorize and Capture in one transaction.
 
+```
 purchase(amount, payment, options)
     - amount: Integer with cents (e.g., 1000 means 10.00)
     - payment: String with Card Token or CreditCard object
     - options: Hash
-
-Options available: 
+```
+Options available:  
 For description of each, access our [API Docs](http://doc.mondido.com/api#transaction-create)
 ```
     :order_id           String * required (It's the payment_ref in Mondido API)
@@ -93,25 +94,92 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
     :webhook            Hash
     :customer_ref       String
     :process            Boolean
+    :encrypted          String A comma separated string for the params that you send encrypted.
 ```
 
-** 3.2 Authorization **
+**3.2 Authorization**  
 Description: Validate the credit card and reserve the money for later collection
 
-authorize(money, payment, options)
-The options are the same as above.
+authorize(money, payment, options)  
+The options are the same as above.  
 
-** 3.3 Capture **
-** 3.4 Void **
-** 3.5 Refund **
-** 3.6 Recurring Payments **
-** 3.7 Store Card **
-** 3.8 Unstore Card **
+**3.3 Capture**  
+Description: References a previous “Authorize” and requests that the money be drawn down. It’s good practice (required) in many juristictions not to take a payment from a customer until the goods are shipped.
 
-### 4 Security
-Test
+```
+capture(money, authorization, options={})
+    - amount:           Integer with cents (e.g., 1000 means 10.00)
+    - authorization:    Integer containing the ID of the authorized transaction
+    - options:          Hash
+```
+Options available:  
+```
+    :extend             String
+```
 
-### 5. FAQ
 
-** 5.1 How ActiveMerchant differs from Mondido SDK **
+**3.4 Void**  
+Description: Entirely void a transaction. 
+
+```
+void(authorization, options={})
+    - authorization:    Integer containing the ID of the authorized transaction
+    - options:          Hash
+```
+Options available:  
+```
+    :reason             String * required
+    :extend             String
+```
+
+**3.5 Refund**  
+Description: Refund money to a card.
+
+```
+refund(money, authorization, options={})
+    - amount:           Integer with cents (e.g., 1000 means 10.00)
+    - authorization:    Integer containing the ID of the authorized transaction
+    - options:          Hash
+```
+Options available:  
+```
+    :reason             String * required
+    :extend             String
+```
+
+
+**3.6 Recurring Payments** 
+Not implemented yet  
+ 
+**3.7 Store Card**  
+Description: Store a Credit Card.
+
+```
+store(payment, options={})
+    - payment:          CreditCard Object
+    - options:          Hash
+```
+Options available:  
+```
+    :encrypted          String A comma separated string for the params that you send encrypted.
+    :extend             String
+    :customer_ref       String
+    :customer_id        Integer
+    :currency           String (default 'usd')
+        
+```
+
+**3.8 Unstore Card**  
+Description: Unstore a Credit Card.
+
+```
+unstore(id)
+    - id:               Integer Stored Card Id
+```
+
+### 4 Security  
+Test  
+  
+### 5. FAQ  
+**5.1 How ActiveMerchant differs from Mondido SDK**  
 Test
