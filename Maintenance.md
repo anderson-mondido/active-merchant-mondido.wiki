@@ -16,12 +16,12 @@ $ script/generate gateway mondido
 ```
 
 ## 2. Understanding ActiveMerchant
-  It's not hard to understand about this gem, but took me some time. Here's what I've learned:
+  It's not hard to understand this gem, but took me some time. Here's what I've learned:
 
 * The [ActiveMerchant Wiki](https://github.com/Shopify/active_merchant/wiki/Contributing) is your friend. It's short but very helpful
 * The maintainers of this gem want you to base your params on the other gateways to facilitate the switch between payment gateways.
-* The classes of which you inherit from have some commented documented that may help.
-* In summary, every gateway need to implement almost all the following methods:
+* The classes of which you inherit from have some comments documented that may help.
+* In summary, every gateway needs to implement almost all the following methods:
   * ***Authorize(money, creditcard, options = {}) (note US spelling)***  
   Validate the credit card and reserve the money for later collection
 
@@ -41,7 +41,7 @@ $ script/generate gateway mondido
 - **3.1 Remote Tests**
   - "(...) These use real test accounts, if available, and communicate with the test servers of the payments gateway. These are critical to having confidence in the implementation of the gateway. If the gateway doesn’t have a global public test account then you should remove your private test account credentials from the file before submitting your patch. We highly discourage submitting patches that don’t include these remote tests." ActiveMerchant Wiki
   - See the [Test Coverage](https://github.com/anderson-mondido/active-merchant-mondido/wiki/Test-Coverage)
-  - Note: to run these tests, you need to configure your credentials in `test/fixtures.yml` and the setup script will find a stored card, a customer and a plan to use during the tests. If the setup don't find any of these, it will create.
+  - Note: to run these tests, you need to configure your credentials in `test/fixtures.yml` and the setup script will find a stored card, a customer and a plan to use during the tests. If the setup doesn't find any of these, it will create.
   - `bundle exec rake test:remote TEST=test/remote/gateways/remote_mondido_test.rb`  
 - **3.2 Unit Tests**
   - Purpose: "(...) test the normal functionality of the gateway, and use [Mocha](http://gofreerange.com/mocha/docs/) to stub out any communications with live servers." ActiveMerchant Wiki
@@ -50,7 +50,7 @@ $ script/generate gateway mondido
 ## 4. Debug
 In order to see the requests and responses, I've tried the following code as the default unit test file oriented:  
 `DEBUG_ACTIVE_MERCHANT=true ruby -Itest test/remote/gateways/remote_mondido_test.rb -n test_successful purchase`  
-But it didn't work, so I set up my own debugging code. There may be a better way, but it worked very good:
+But it didn't work, so I set up my own debugging code. There may be a better way, but this worked as well:
 
 ```ruby
 # Right after "# Request Object" in api_request()
