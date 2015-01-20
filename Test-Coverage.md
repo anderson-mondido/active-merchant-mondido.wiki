@@ -1,0 +1,325 @@
+# Test Coverage
+
+```
+scrubbing
+
+initialize/login
+	- failure
+	- with invalid certificate
+	- with invalid rsa public key [unit test]
+
+purchase
+	- with encryption
+		- with credit card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+		- with stored card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+	- without encryption
+		- with credit card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+		- with stored card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+
+authorize
+	- with encryption
+		- with credit card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+		- with stored card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+	- without encryption
+		- with credit card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+		- with stored card
+			- with recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+			- without recurring (plan_id)
+				- with webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+				- without webhook
+					- with metadata			
+						- success
+						- failure
+					- without metadata
+						- success
+						- failure
+
+capture
+	- success auth & capture
+	- success partial capture
+	- failure
+
+refund
+	- success purchase & refund
+	- success partial refund
+	- failure
+
+void
+	- success
+	- failure
+
+verify
+	- success
+	- failure
+
+
+store
+	- with encryption
+		- without customer_ref and customer_id
+		- with existing customer
+			- with customer_ref
+				- success
+				- failure
+			- with customer_id
+				- success
+				- failure
+		- non existing customer
+			- with customer_ref
+				- success
+				- failure
+			- with customer_id
+				- success
+				- failure
+	- without encryption
+		- without customer_ref and customer_id
+		- with existing customer
+			- with customer_ref
+				- success
+				- failure
+			- with customer_id
+				- success
+				- failure
+		- non existing customer
+			- with customer_ref
+				- success
+				- failure
+			- with customer_id
+				- failure
+
+unstore
+	- success
+	- failure
+
+
+extendability, locale
+```
