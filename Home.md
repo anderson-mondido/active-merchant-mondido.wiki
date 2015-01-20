@@ -73,10 +73,9 @@ Through Mondido ActiveMerchant you'll be able to do:
 - 3.3 Capture
 - 3.4 Void
 - 3.5 Refund
-- 3.6 Recurring Payments [will be deprecated on ActiveMerchant]
-- 3.7 Store Card
-- 3.8 Unstore Card
-- 3.9 Verify
+- 3.6 Store Card
+- 3.7 Unstore Card
+- 3.8 Verify
 
 **3.1 Purchase**  
 Description: This is combined Authorize and Capture in one transaction.
@@ -170,11 +169,7 @@ Options available:
     :offset             Integer
 ```
 
-
-**3.6 Recurring Payments**  
-Not implemented yet  
- 
-**3.7 Store Card**  
+**3.6 Store Card**  
 Description: Store a Credit Card.
 
 ```
@@ -196,7 +191,7 @@ Options available:
     :offset             Integer        
 ```
 
-**3.8 Unstore Card**  
+**3.7 Unstore Card**  
 Description: Unstore a Credit Card.
 
 ```
@@ -213,7 +208,7 @@ Options available:
     :offset             Integer        
 ```
 
-**3.9 Verify**  
+**3.8 Verify**  
 Description: Test a payment authorizing a value of 1.00, then void the transaction and refund the value.
 
 ```
