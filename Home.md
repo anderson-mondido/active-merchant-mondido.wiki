@@ -200,8 +200,17 @@ Options available:
 Description: Unstore a Credit Card.
 
 ```
-unstore(id)
+unstore(id, options)
     - id:               Integer (Stored Card Id)
+    - options:          Hash
+```
+Options available:  
+```
+    :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer        
 ```
 
 **3.9 Verify**  
