@@ -41,6 +41,7 @@ $ script/generate gateway mondido
 - **3.1 Remote Tests**
   - "(...) These use real test accounts, if available, and communicate with the test servers of the payments gateway. These are critical to having confidence in the implementation of the gateway. If the gateway doesn’t have a global public test account then you should remove your private test account credentials from the file before submitting your patch. We highly discourage submitting patches that don’t include these remote tests." ActiveMerchant Wiki
   - See the [Test Coverage](https://github.com/anderson-mondido/active-merchant-mondido/wiki/Test-Coverage)
+  - Note: to run these tests, you need to configure your credentials in `test/fixtures.yml` and the setup script will find a stored card, a customer and a plan to use during the tests. If the setup don't find any of these, it will create.
   - `bundle exec rake test:remote TEST=test/remote/gateways/remote_mondido_test.rb`  
 - **3.2 Unit Tests**
   - Purpose: "(...) test the normal functionality of the gateway, and use [Mocha](http://mocha.rubyforge.org/) to stub out any communications with live servers." ActiveMerchant Wiki
