@@ -92,6 +92,7 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
     :order_id           String * required (It's the payment_ref in Mondido API)
     :currency           String (default 'usd')
     :metadata           Hash
+    :store_card         Boolean
     :plan_id            Integer
     :webhook            Hash
     :customer_ref       String
