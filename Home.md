@@ -92,7 +92,6 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
 ```
     :order_id           String * required (It's the payment_ref in Mondido API)
     :currency           String (default 'usd')
-    :extend             String
     :metadata           Hash
     :plan_id            Integer
     :webhook            Hash
@@ -100,6 +99,11 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
     :process            Boolean
     :encrypted          String A comma separated string for the params that
                                you send encrypted. Default: encrypt everything.
+    :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer
 ```
 
 **3.2 Authorization**  
@@ -122,6 +126,10 @@ capture(money, authorization, options={})
 Options available:  
 ```
     :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer
 ```
 
 
@@ -137,6 +145,10 @@ Options available:
 ```
     :reason             String * required
     :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer
 ```
 
 **3.5 Refund**  
@@ -152,6 +164,10 @@ Options available:
 ```
     :reason             String * required
     :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer
 ```
 
 
@@ -170,11 +186,14 @@ Options available:
 ```
     :encrypted          String A comma separated string for the params that
                                you send encrypted. Default: encrypt everything.
-    :extend             String
     :customer_ref       String
     :customer_id        Integer
     :currency           String (default 'usd')
-        
+    :extend             String
+    :locale             String
+    :start_id           Integer
+    :limit              Integer
+    :offset             Integer        
 ```
 
 **3.8 Unstore Card**  
