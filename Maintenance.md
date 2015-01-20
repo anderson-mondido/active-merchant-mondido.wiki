@@ -44,7 +44,7 @@ $ script/generate gateway mondido
   - Note: to run these tests, you need to configure your credentials in `test/fixtures.yml` and the setup script will find a stored card, a customer and a plan to use during the tests. If the setup don't find any of these, it will create.
   - `bundle exec rake test:remote TEST=test/remote/gateways/remote_mondido_test.rb`  
 - **3.2 Unit Tests**
-  - Purpose: "(...) test the normal functionality of the gateway, and use [Mocha](http://mocha.rubyforge.org/) to stub out any communications with live servers." ActiveMerchant Wiki
+  - Purpose: "(...) test the normal functionality of the gateway, and use [Mocha](http://gofreerange.com/mocha/docs/) to stub out any communications with live servers." ActiveMerchant Wiki
   - `bundle exec rake test:units TEST=test/unit/gateways/mondido_test.rb`
 
 ## 4. Debug
