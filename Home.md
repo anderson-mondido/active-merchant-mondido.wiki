@@ -5,6 +5,8 @@
 * 2. Code Example: purchase
 * 3. Features/Public Methods
 * 4. Security
+  * 4.1 Certificate and Public Key Pinning
+  * 4.2 RSA Encryption
 * 5. FAQ
   * 5.1 How ActiveMerchant differs from Mondido SDK
 
