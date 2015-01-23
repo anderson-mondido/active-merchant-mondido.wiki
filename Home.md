@@ -14,7 +14,7 @@
 [ActiveMerchant](https://github.com/Shopify/active_merchant) is library extracted from Shopify that let developers easily switch from one payment gateway to another. That said, we've added Mondido to ActiveMerchant, and as many gateways there, we have our peculiarities that are documented here.
 
 ### 2. Code Example: purchase
-The simplest purchase can be achieve with the following code:
+The simplest purchase can be achieved with the following code:
 
 ```ruby
 # Use the Mondido test servers
