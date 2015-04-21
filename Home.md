@@ -4,11 +4,8 @@
 * 1. Introduction
 * 2. Code Example: purchase
 * 3. Features/Public Methods
-* 4. Security
-  * 4.1 Certificate and Public Key Pinning
-  * 4.2 RSA Encryption
-* 5. FAQ
-  * 5.1 How ActiveMerchant differs from Mondido SDK
+* 4. FAQ
+  * 4.1 How ActiveMerchant differs from Mondido SDK
 
 ### 1. Introduction
 [ActiveMerchant](https://github.com/Shopify/active_merchant) is library extracted from Shopify that let developers easily switch from one payment gateway to another. That said, we've added Mondido to ActiveMerchant, and as many gateways there, we have our peculiarities that are documented here.
@@ -23,13 +20,7 @@ ActiveMerchant::Billing::Base.mode = :test
 gateway = ActiveMerchant::Billing::MondidoGateway.new(
     :merchant_id => "123",
     :api_token => "23182e1890e182hfwh9f121e",
-    :hash_secret => "$2a$45$s0OIscLdJdxojBUK1fS7t.",
-    :public_key => File.read('my-public-key.pem') # optional, but we recommend.
-    # We also provided support for Certificate and Public Key Pinning:
-    # See "Security" in this wiki for more details.
-    #  :certificate_hash_for_pinning
-    #  :certificate_for_pinning
-    #  :public_key_for_pinning
+    :hash_secret => "$2a$45$s0OIscLdJdxojBUK1fS7t."
 )
 
 # ActiveMerchant accepts all amounts as Integer values in cents
@@ -99,13 +90,6 @@ For description of each, access our [API Docs](http://doc.mondido.com/api#transa
     :webhook            Hash
     :customer_ref       String
     :process            Boolean
-    :encrypted          String A comma separated string for the params that
-                               you send encrypted. Default: encrypt everything.
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer
 ```
 
 **3.2 Authorization**  
@@ -125,14 +109,7 @@ capture(money, authorization, options={})
     - authorization:    Integer containing the ID of the authorized transaction
     - options:          Hash
 ```
-Options available:  
-```
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer
-```
+No options available:  
 
 
 **3.4 Void**  
@@ -146,11 +123,6 @@ void(authorization, options={})
 Options available:  
 ```
     :reason             String * required
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer
 ```
 
 **3.5 Refund**  
@@ -165,11 +137,6 @@ refund(money, authorization, options={})
 Options available:  
 ```
     :reason             String * required
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer
 ```
 
 **3.6 Store Card**  
@@ -187,11 +154,6 @@ Options available:
     :customer_ref       String
     :customer_id        Integer
     :currency           String (default 'usd')
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer        
 ```
 
 **3.7 Unstore Card**  
@@ -202,14 +164,7 @@ unstore(id, options)
     - id:               Integer (Stored Card Id)
     - options:          Hash
 ```
-Options available:  
-```
-    :extend             String
-    :locale             String
-    :start_id           Integer
-    :limit              Integer
-    :offset             Integer        
-```
+No options available:  
 
 **3.8 Verify**  
 Description: Test a payment authorizing a value of 1.00, then void the transaction and refund the value.
@@ -221,92 +176,8 @@ verify(payment, options={})
 ```
 Options are the same as authorize() and void().
 
-### 4 Security  
-The MondidoGateway provides two security features:
-- Certificate and Public Key Pinning
-- RSA Encryption
-
-**4.1 Certificate and Public Key Pinning**  
-In a nutshell certificate and public key pinning let you "pin" the certificate or public key of who you want to talk to. It solves the key distribution problem and let the ActiveMerchant client talk to Mondido API Server without relying on Certificate Authorities (CAs) that may be spoofed along the way. *Don't implement before reading the [OWASP page](https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning). There are trade-offs that you need to be aware of.*
-
-```ruby
-    # Pinning a Certificate Hash
-    gateway = ActiveMerchant::Billing::MondidoGateway.new(
-        (...)
-        certificate_hash_for_pinning: "SHA-256 Digest of Mondido's " + \
-                                                "SSL Certificate in DER format"
-    )
-
-    # Pinning a Certificate
-    gateway = ActiveMerchant::Billing::MondidoGateway.new(
-        (...)
-        :certificate_for_pinning => "Mondido Certificate in PEM format"
-    )
-
-    # Pinning a Public Key
-    gateway = ActiveMerchant::Billing::MondidoGateway.new(
-        (...)
-        :public_key_for_pinning => "Mondido's SSL Certificate's Public Key" + \
-                                                                " in PEM format"
-    )
-```
-
-Don't know how to get Mondido Certificate Hash, Certificate or Public Key?  
-Use this ruby script:
-```ruby
-require 'net/http'
-require 'openssl'
-
-class Pinner
-  def initialize
-    http = Net::HTTP.new('api.mondido.com', '443')
-    http.use_ssl = true
-    http.verify_mode = OpenSSL::SSL::VERIFY_PEER
-    http.verify_callback = lambda do | preverify_ok, cert_store |
-      return false unless preverify_ok
-      end_cert = cert_store.chain[0]
-      return true unless end_cert.to_der == cert_store.current_cert.to_der
-
-      # Get Certificate Hash, Certificate and Public Key
-      digest = OpenSSL::Digest::SHA256.hexdigest(end_cert.to_der)
-      File.write('certificate_hash_for_pinning.txt', digest)
-      File.write('certificate_for_pinning.txt', end_cert.to_pem)
-      File.write('public_key_for_pinning.txt', end_cert.public_key.to_pem)
-
-      true
-    end
-
-   request = Net::HTTP::Get.new('/')
-   http.request(request)
-
-  end
-end
-
-Pinner.new
-```
-
-**4.2 RSA Encryption**  
-Another additional security layer that encrypts your data before being transmitted over the secure channel. This defense-in-depth may save your data if the tunnel become flawed. By default, if you provide your RSA public key using the parameter ":public_key" during the MondidoGateway initialization, we, by default, encrypt the following parameters: 
-- card_holder
-- card_number
-- card_cvv
-- card_expiry
-- card_type
-- hash
-- amount
-- payment_ref
-- customer_ref
-- customer_id
-- plan_id
-- currency
-- webhook
-- metadata
-- test
-
-If for some reason you want to choose the parameters instead of encrypting everything, send the ":encrypted" param specified above with the desired fields separated by commas.
-  
-### 5. FAQ  
-**5.1 How ActiveMerchant differs from Mondido SDK**  
+### 4. FAQ  
+**4.1 How ActiveMerchant differs from Mondido SDK**  
 ActiveMerchant aims to implement basically Purchase, Authorize, Capture, Refund and Void in a generic way that can be easy to switch between the gateways. It's great if you want simple transactions.  
   
 However, if you want to leverage every API feature that Mondido offers for you, we strongly recommend you to check out our SDKs. The reasons for this are many: we own the SDK so we can push updates faster, the SDKs are more semantic in relation to our API so will be easier to hit the ground running and we also control deprecations.  
